@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Simulasi Cicilan Motor Shopee (Tanpa Scan Barcode)</title>
+  <title>Simulasi Cicilan Motor Yamaha — Shopee SPayLater</title>
   <style>
     /* ==========================================================================
-       DESIGN TOKENS & PALET WARNA SHOPEE
+       DESIGN TOKENS & PALET WARNA SHOPEE (#EE4D2D)
        ========================================================================== */
     :root {
       --shopee-primary: #EE4D2D;
@@ -20,8 +20,6 @@
       --text-muted: #6B7280;
       --text-light: #9CA3AF;
       --border-gray: #E5E7EB;
-      --success-bg: #ECFDF5;
-      --success-text: #047857;
       --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.04);
     }
 
@@ -113,15 +111,15 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 6px;
-      margin-top: 2px;
+      margin-top: 3px;
     }
 
     .badge-no-qr {
-      background: rgba(255, 255, 255, 0.24);
-      padding: 2px 7px;
+      background: rgba(255, 255, 255, 0.22);
+      padding: 2px 8px;
       border-radius: 6px;
       font-weight: 700;
-      font-size: 10px;
+      font-size: 10.5px;
       color: #FFFFFF;
     }
 
@@ -138,6 +136,7 @@
       align-items: center;
       gap: 4px;
       min-height: 36px;
+      flex-shrink: 0;
     }
 
     .btn-reset:active {
@@ -264,7 +263,7 @@
       background: #D1D5DB;
     }
 
-    /* Preset Unit Populer */
+    /* Preset Unit Populer Yamaha */
     .preset-label {
       font-size: 11px;
       color: var(--text-light);
@@ -272,8 +271,8 @@
     }
 
     .preset-grid {
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
       gap: 6px;
     }
 
@@ -283,20 +282,70 @@
       color: #374151;
       font-size: 11px;
       font-weight: 700;
-      padding: 7px 10px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.12s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .preset-chip-name {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .preset-chip-price {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .preset-chip.active {
+      background: var(--shopee-soft);
+      border-color: var(--shopee-primary);
+    }
+
+    .preset-chip.active .preset-chip-name,
+    .preset-chip.active .preset-chip-price {
+      color: var(--shopee-primary);
+    }
+
+    .preset-chip.span-2 {
+      grid-column: span 2;
+    }
+
+    .test-chip-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .test-chip {
+      border: 1px dashed #D1D5DB;
+      background: #FFFFFF;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 7px 8px;
       border-radius: 9px;
       cursor: pointer;
+      text-align: center;
       transition: all 0.12s ease;
     }
 
-    .preset-chip.active,
-    .preset-chip:active {
+    .test-chip.active {
       background: var(--shopee-soft);
+      border-style: solid;
       border-color: var(--shopee-primary);
       color: var(--shopee-primary);
     }
 
-    /* Kontrol Uang Muka (DP) */
+    /* Kontrol Uang Muka (DP) & Tenor */
     .grid-4 {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -355,37 +404,46 @@
       font-weight: 800;
     }
 
-    /* Stepper - / + Persen DP seperti di Aplikasi Shopee */
-    .dp-stepper-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    /* Sinkronisasi Input DP (Stepper % dan Nominal Rupiah) */
+    .dp-sync-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 8px;
       margin-top: 10px;
-      padding: 8px 10px;
+    }
+
+    .dp-box {
       background: #F9FAFB;
       border: 1px solid var(--border-gray);
       border-radius: 11px;
-      gap: 10px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
     }
 
-    .dp-stepper-label {
-      font-size: 12px;
-      font-weight: 600;
-      color: #4B5563;
+    .dp-box-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
     }
 
     .stepper-control {
-      display: inline-flex;
+      display: flex;
       align-items: center;
+      justify-content: space-between;
       background: #FFFFFF;
       border: 1.5px solid var(--border-gray);
-      border-radius: 9px;
+      border-radius: 8px;
       overflow: hidden;
+      height: 36px;
     }
 
     .step-btn {
-      width: 36px;
-      height: 34px;
+      width: 34px;
+      height: 100%;
       border: none;
       background: #F3F4F6;
       color: var(--text-main);
@@ -395,6 +453,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
 
     .step-btn:active {
@@ -405,11 +464,13 @@
     .step-input-wrap {
       display: flex;
       align-items: center;
-      padding: 0 6px;
+      justify-content: center;
+      flex: 1;
+      padding: 0 4px;
     }
 
     .step-input {
-      width: 44px;
+      width: 40px;
       border: none;
       text-align: center;
       font-size: 14px;
@@ -420,9 +481,44 @@
     }
 
     .step-suffix {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--text-muted);
+    }
+
+    .dp-rp-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-gray);
+      border-radius: 8px;
+      height: 36px;
+      padding: 0 8px 0 28px;
+    }
+
+    .dp-rp-wrap:focus-within {
+      border-color: var(--shopee-primary);
+    }
+
+    .dp-rp-prefix {
+      position: absolute;
+      left: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .dp-rp-input {
+      width: 100%;
+      border: none;
+      outline: none;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-main);
+      background: transparent;
+      text-align: right;
     }
 
     /* Switcher Suku Bunga */
@@ -459,9 +555,9 @@
     .rate-btn {
       border: none;
       background: transparent;
-      padding: 7px 13px;
+      padding: 7px 11px;
       border-radius: 8px;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       color: var(--text-muted);
       cursor: pointer;
@@ -522,49 +618,6 @@
     .detail-val {
       font-weight: 600;
       color: var(--text-main);
-    }
-
-    .ins-info-wrap {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .ins-rate-tag {
-      font-size: 11px;
-      color: var(--text-light);
-      font-weight: 600;
-    }
-
-    .btn-help {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      border: 1px solid #9CA3AF;
-      background: #F9FAFB;
-      color: #4B5563;
-      font-size: 10px;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .ins-tooltip {
-      display: none;
-      background: var(--shopee-soft);
-      border: 1px solid var(--shopee-border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 11px;
-      color: #374151;
-      margin-bottom: 10px;
-      line-height: 1.55;
-    }
-
-    .ins-tooltip.visible {
-      display: block;
     }
 
     .dashed-sep {
@@ -737,7 +790,7 @@
     }
 
     /* ==========================================================================
-       VIEW PANDUAN CEPAT SALES COUNTER
+       VIEW PANDUAN SALES COUNTER
        ========================================================================== */
     .guide-view {
       display: none;
@@ -862,20 +915,19 @@
             </svg>
           </div>
           <div>
-            <div class="brand-title">Simulasi Cicilan Motor Shopee</div>
+            <div class="brand-title">Simulasi Cicilan Motor Yamaha</div>
             <div class="brand-sub">
-              <span>by SPayLater</span>
-              <span class="badge-no-qr">Tanpa Scan Barcode</span>
+              <span class="badge-no-qr">Shopee SPayLater • Tanpa Scan Barcode Dealer</span>
             </div>
           </div>
         </div>
-        <button type="button" id="btnReset" class="btn-reset" title="Reset ke Contoh Default">
+        <button type="button" id="btnReset" class="btn-reset" title="Reset ke Default">
           ↻ Reset
         </button>
       </div>
 
       <nav class="nav-tabs" aria-label="Menu Utama">
-        <button type="button" id="tabSimulasi" class="tab-btn active">Hitung Simulasi</button>
+        <button type="button" id="tabSimulasi" class="tab-btn active">Kalkulator Simulasi</button>
         <button type="button" id="tabPanduan" class="tab-btn">Panduan Sales Counter</button>
       </nav>
     </header>
@@ -886,7 +938,7 @@
       <section class="section-block">
         <div class="label-row">
           <label for="hargaMotorInput" class="field-label">Masukkan Harga Motor (OTR)</label>
-          <span class="field-hint">Area Jabodetabek</span>
+          <span class="field-hint">Yamaha Jabodetabek</span>
         </div>
 
         <div class="input-wrapper">
@@ -896,18 +948,40 @@
             id="hargaMotorInput"
             class="price-input"
             inputmode="numeric"
-            value="20.000.000"
+            value="21.920.000"
             placeholder="0"
             autocomplete="off"
           >
           <button type="button" id="btnClearPrice" class="btn-clear" title="Hapus nominal">✕</button>
         </div>
 
-        <div class="preset-label">Pilihan cepat harga OTR unit populer:</div>
+        <div class="preset-label">Pilihan cepat OTR unit Yamaha Jabodetabek:</div>
         <div class="preset-grid" id="presetContainer">
-          <button type="button" class="preset-chip active" data-price="20000000">Rp 20 Jt (Gear/Mio)</button>
-          <button type="button" class="preset-chip" data-price="25000000">Rp 25 Jt (Fazzio/Filano)</button>
-          <button type="button" class="preset-chip" data-price="35555000">Rp 35,555 Jt (NMAX/Aerox)</button>
+          <button type="button" class="preset-chip" data-price="19045000" data-unit="Yamaha Gear 125">
+            <span class="preset-chip-name">Gear 125</span>
+            <span class="preset-chip-price">Rp 19.045.000</span>
+          </button>
+          <button type="button" class="preset-chip active" data-price="21920000" data-unit="Yamaha Fazzio Hybrid">
+            <span class="preset-chip-name">Fazzio Hybrid</span>
+            <span class="preset-chip-price">Rp 21.920.000</span>
+          </button>
+          <button type="button" class="preset-chip" data-price="27965000" data-unit="Yamaha Grand Filano">
+            <span class="preset-chip-name">Grand Filano</span>
+            <span class="preset-chip-price">Rp 27.965.000</span>
+          </button>
+          <button type="button" class="preset-chip" data-price="29900000" data-unit="Yamaha Aerox Alpha">
+            <span class="preset-chip-name">Aerox Alpha</span>
+            <span class="preset-chip-price">Rp 29.900.000</span>
+          </button>
+          <button type="button" class="preset-chip span-2" data-price="33415000" data-unit="Yamaha NMAX Neo">
+            <span class="preset-chip-name">NMAX Neo</span>
+            <span class="preset-chip-price">Rp 33.415.000</span>
+          </button>
+        </div>
+
+        <div class="test-chip-row" id="testPresetContainer">
+          <button type="button" class="test-chip" data-price="20000000" data-unit="">Simulasi Rp 20.000.000</button>
+          <button type="button" class="test-chip" data-price="35555000" data-unit="">Simulasi Rp 35.555.000</button>
         </div>
       </section>
 
@@ -926,23 +1000,40 @@
           <button type="button" class="opt-btn" data-dp-val="custom">Custom</button>
         </div>
 
-        <!-- Stepper - / + Persen DP persis aplikasi Shopee -->
-        <div class="dp-stepper-row">
-          <span class="dp-stepper-label">Atur Persentase DP (%)</span>
-          <div class="stepper-control">
-            <button type="button" id="btnDpMinus" class="step-btn" aria-label="Kurangi DP">−</button>
-            <div class="step-input-wrap">
+        <!-- Sinkronisasi Input DP: Persen (0-50%) & Nominal Rupiah -->
+        <div class="dp-sync-grid">
+          <div class="dp-box">
+            <span class="dp-box-label">Persen DP (0–50%)</span>
+            <div class="stepper-control">
+              <button type="button" id="btnDpMinus" class="step-btn" aria-label="Kurangi DP">−</button>
+              <div class="step-input-wrap">
+                <input
+                  type="text"
+                  id="dpPercentInput"
+                  class="step-input"
+                  inputmode="decimal"
+                  value="0"
+                  aria-label="Persen DP"
+                >
+                <span class="step-suffix">%</span>
+              </div>
+              <button type="button" id="btnDpPlus" class="step-btn" aria-label="Tambah DP">+</button>
+            </div>
+          </div>
+
+          <div class="dp-box">
+            <span class="dp-box-label">Nominal DP (Rupiah)</span>
+            <div class="dp-rp-wrap">
+              <span class="dp-rp-prefix">Rp</span>
               <input
                 type="text"
-                id="dpPercentInput"
-                class="step-input"
-                inputmode="decimal"
+                id="dpNominalInput"
+                class="dp-rp-input"
+                inputmode="numeric"
                 value="0"
-                aria-label="Persen DP"
+                aria-label="Nominal DP Rupiah"
               >
-              <span class="step-suffix">%</span>
             </div>
-            <button type="button" id="btnDpPlus" class="step-btn" aria-label="Tambah DP">+</button>
           </div>
         </div>
 
@@ -953,89 +1044,75 @@
             <span class="field-hint">12 – 36 Bulan</span>
           </div>
           <div class="grid-3" id="tenorBtnGroup">
-            <button type="button" class="opt-btn active" data-tenor="12">12 bulan</button>
+            <button type="button" class="opt-btn" data-tenor="12">12 bulan</button>
             <button type="button" class="opt-btn" data-tenor="18">18 bulan</button>
             <button type="button" class="opt-btn" data-tenor="24">24 bulan</button>
             <button type="button" class="opt-btn" data-tenor="30">30 bulan</button>
-            <button type="button" class="opt-btn span-2" data-tenor="36">36 bulan</button>
+            <button type="button" class="opt-btn active span-2" data-tenor="36">36 bulan</button>
           </div>
         </div>
 
-        <!-- Pilihan Suku Bunga -->
+        <!-- Pilihan Suku Bunga Flat -->
         <div class="rate-row">
           <div>
-            <div class="rate-title">Suku Bunga Flat / Bulan</div>
-            <div class="rate-sub">Default 1,45% (opsi 1,95%)</div>
+            <div class="rate-title">Bunga Flat per Bulan</div>
+            <div class="rate-sub">Default 1,45% / bulan</div>
           </div>
           <div class="rate-pill-group" id="rateBtnGroup">
-            <button type="button" class="rate-btn active" data-rate="1.45">1,45%</button>
-            <button type="button" class="rate-btn" data-rate="1.95">1,95%</button>
+            <button type="button" class="rate-btn active" data-rate="1.45">1,45% / bulan</button>
+            <button type="button" class="rate-btn" data-rate="1.95">1,95% / bulan</button>
           </div>
         </div>
       </section>
 
-      <!-- Bagian 3: Card Rincian Simulasi (Gaya Aplikasi Shopee) -->
+      <!-- Bagian 3: Kartu Rincian Simulasi (UI Shopee Cicilan Motor) -->
       <section class="section-block">
         <div class="summary-card">
           <div class="summary-header">
             <span class="summary-title">Rincian Simulasi Cicilan</span>
-            <span id="badgeSchemeSummary" class="scheme-badge">DP 0% • 12 Bln</span>
+            <span id="badgeSchemeSummary" class="scheme-badge">DP 0% • 36 Bln</span>
           </div>
 
           <div class="detail-line">
             <span>Harga Motor</span>
-            <span id="resHargaMotor" class="detail-val">Rp20.000.000</span>
+            <span id="resHargaMotor" class="detail-val">Rp 21.920.000</span>
           </div>
 
           <div class="detail-line">
-            <div class="ins-info-wrap">
-              <span>Biaya Asuransi</span>
-              <button type="button" id="btnToggleInsInfo" class="btn-help" title="Lihat persentase asuransi eksak">?</button>
-              <span id="resAsuransiRate" class="ins-rate-tag">(1,85%)</span>
-            </div>
-            <span id="resBiayaAsuransi" class="detail-val">Rp370.000</span>
-          </div>
-
-          <div id="insTooltip" class="ins-tooltip">
-            <strong>Tarif Asuransi Eksak Shopee (Berdasarkan OTR &amp; Tenor):</strong><br>
-            • <strong>12 bulan:</strong> 1,85% &times; OTR<br>
-            • <strong>18 bulan:</strong> 2,66% &times; OTR<br>
-            • <strong>24 bulan:</strong> 3,47% &times; OTR<br>
-            • <strong>30 bulan:</strong> 4,19% &rarr; 4,168125% &times; OTR<br>
-            • <strong>36 bulan:</strong> 4,91% &rarr; 4,888125% &times; OTR<br>
-            <em>(100% identik dengan simulasi aplikasi Shopee untuk semua nominal OTR)</em>
+            <span>Biaya Asuransi</span>
+            <span id="resBiayaAsuransi" class="detail-val">Rp 1.081.477</span>
           </div>
 
           <div class="detail-line">
             <span>Biaya Admin</span>
-            <span id="resBiayaAdmin" class="detail-val">Rp1.000.000</span>
+            <span id="resBiayaAdmin" class="detail-val">Rp 1.000.000</span>
           </div>
 
           <div class="detail-line" style="margin-bottom: 0;">
             <span>Uang Muka</span>
-            <span id="resUangMuka" class="detail-val">Rp0</span>
+            <span id="resUangMuka" class="detail-val">Rp 0</span>
           </div>
 
           <div class="dashed-sep"></div>
 
           <div class="principal-row">
             <span class="principal-label">Cicilan Pokok</span>
-            <span id="resCicilanPokok" class="principal-val">Rp21.370.000</span>
+            <span id="resCicilanPokok" class="principal-val">Rp 24.001.477</span>
           </div>
 
           <div class="installment-box">
             <div class="installment-main">
               <span class="installment-title">Rencana Cicilan</span>
-              <span id="resRencanaCicilan" class="installment-amount">Rp2.090.876 x 12</span>
+              <span id="resRencanaCicilan" class="installment-amount">Rp 1.014.729 x 36</span>
             </div>
             <div class="interest-sub">
-              <span id="resBungaLabel">Bunga (1.45%)</span>
-              <span id="resBungaNominal" class="interest-val">Rp309.865/month</span>
+              <span id="resBungaLabel">Bunga (1,45%)</span>
+              <span id="resBungaNominal" class="interest-val">Rp 348.021/month</span>
             </div>
           </div>
 
           <p class="disclaimer-text">
-            *Estimasi simulasi untuk area Jabodetabek menggunakan rumus aplikasi Shopee Cicilan Motor. Nominal final mengikuti kalkulasi sistem saat scan QR resmi di dealer.
+            *Estimasi simulasi area Jabodetabek. Nominal final mengikuti kalkulasi sistem saat scan QR resmi di dealer Yamaha.
           </p>
         </div>
 
@@ -1060,7 +1137,7 @@
             <thead>
               <tr>
                 <th>Tenor</th>
-                <th>Asuransi</th>
+                <th>Biaya Asuransi</th>
                 <th class="right">Cicilan / Bln</th>
               </tr>
             </thead>
@@ -1070,28 +1147,20 @@
       </section>
     </main>
 
-    <!-- VIEW 2: PANDUAN CEPAT SALES COUNTER -->
+    <!-- VIEW 2: PANDUAN SALES COUNTER -->
     <main id="viewPanduan" class="guide-view">
       <div class="guide-card">
-        <div class="guide-title">Keunggulan Utama untuk Konsumen</div>
-        <ul class="guide-list">
-          <li><strong>Plafon Mandiri:</strong> Pengajuan sesuai harga OTR motor, <strong>tidak memotong limit SPayLater</strong> reguler konsumen.</li>
-          <li><strong>Approval Kilat (&lt; 10 Menit):</strong> Tanpa survei fisik ke rumah dan tanpa wajib slip gaji/NPWP.</li>
-          <li><strong>DP Ringan:</strong> Mulai <strong>0%</strong>, 8%, atau 16% (tergantung hasil <em>scoring</em> akun Shopee konsumen).</li>
-        </ul>
-      </div>
-
-      <div class="guide-card">
-        <div class="guide-title">Syarat Dokumen &amp; Wilayah</div>
+        <div class="guide-title">1. Syarat Wilayah &amp; Dokumen Konsumen</div>
         <div class="info-box">
-          <strong>Wilayah KTP &amp; Pengiriman:</strong><br>
-          • KTP domisili <strong>Banten, DKI Jakarta, atau Jawa Barat</strong>.<br>
-          • Alamat pengiriman unit wajib di area <strong>Jabodetabek</strong>.
+          <strong>Cakupan Domisili &amp; Pengiriman:</strong><br>
+          • KTP wajib domisili <strong>Banten, DKI Jakarta, atau Jawa Barat</strong>.<br>
+          • Alamat pengiriman unit Yamaha wajib di area <strong>Jabodetabek</strong>.
         </div>
         <ul class="guide-list">
-          <li><strong>Belum Menikah:</strong> Foto langsung e-KTP asli pengaju.</li>
-          <li><strong>Sudah Menikah:</strong> Foto langsung e-KTP asli pengaju + <strong>e-KTP Pasangan</strong> + <strong>Kartu Keluarga (KK)</strong>.</li>
-          <li><strong>Teknis HP:</strong> GPS wajib aktif &amp; fitur Fake GPS / Opsi Pengembang nonaktif.</li>
+          <li><strong>Status Belum Menikah:</strong> Foto fisik <strong>e-KTP asli</strong> pengaju secara langsung.</li>
+          <li><strong>Status Sudah Menikah:</strong> Foto fisik <strong>e-KTP asli pengaju</strong> + <strong>e-KTP Pasangan</strong> + <strong>Kartu Keluarga (KK)</strong>.</li>
+          <li><strong>Dokumen Tambahan:</strong> Slip gaji dan NPWP bersifat opsional (tidak wajib).</li>
+          <li><strong>Keunggulan Produk:</strong> Pengajuan sesuai harga OTR motor Yamaha (tidak memotong limit SPayLater reguler), tanpa survei rumah, approval &lt; 10 menit.</li>
         </ul>
         <div class="alert-box">
           Nama pada STNK &amp; BPKB wajib sama persis dengan nama akun Shopee pengaju (tidak bisa dipindahtangankan sampai lunas).
@@ -1099,17 +1168,17 @@
       </div>
 
       <div class="guide-card">
-        <div class="guide-title">Alur Aktivasi &amp; 3 Checklist Transaksi</div>
+        <div class="guide-title">2. Alur Aktivasi &amp; 3 Checklist Transaksi (5 Langkah)</div>
         <ol class="guide-list">
-          <li><strong>Aktivasi Akun:</strong> Buka Shopee &rarr; klik ikon <strong>Scan</strong> (pojok kiri atas) &rarr; pindai <strong>QR Aktivasi</strong> &rarr; input OTP WA &rarr; lengkapi data &amp; verifikasi wajah hingga disetujui.</li>
-          <li><strong>Scan QR Transaksi:</strong> Masuk menu <em>Saya &gt; Keuangan &gt; Pinjaman &gt; Cicilan Motor &gt; Scan untuk Membeli</em> &rarr; pindai <strong>QR Transaksi</strong> dealer.</li>
-          <li><strong>Atur Skema &amp; Kontrak:</strong> Pilih DP, Tenor, Alamat Kirim &rarr; setujui kontrak &rarr; verifikasi wajah konsumen.</li>
+          <li><strong>Aktivasi Akun:</strong> Buka aplikasi Shopee &rarr; klik ikon <strong>Scan</strong> (pojok kiri atas) &rarr; pindai <strong>QR Aktivasi</strong> &rarr; input kode OTP WhatsApp &rarr; lengkapi data &amp; verifikasi wajah hingga disetujui.</li>
+          <li><strong>Scan QR Transaksi:</strong> Masuk menu <em>Saya &gt; Keuangan &gt; Pinjaman &gt; Cicilan Motor &gt; Scan untuk Membeli</em> &rarr; pindai <strong>QR Transaksi</strong> dealer Yamaha.</li>
+          <li><strong>Atur Skema &amp; Kontrak:</strong> Pilih DP, Tenor, dan Alamat Pengiriman &rarr; setujui Kontrak Pinjaman &rarr; verifikasi wajah konsumen.</li>
           <li><strong>Selesaikan 3 Checklist Wajib:</strong>
-            <br>• <strong>Checklist 1:</strong> Bayar DP langsung via aplikasi Shopee.
-            <br>• <strong>Checklist 2:</strong> Unggah e-KTP (+ KK &amp; e-KTP Pasangan jika menikah).
-            <br>• <strong>Checklist 3 (Jika Menikah):</strong> Verifikasi wajah pasangan (langsung di dealer, nanti di rumah, atau kirim link SMS <strong>Privy</strong> jika pasangan di luar kota).
+            <br>• <strong>Checklist 1 (Bayar DP):</strong> Selesaikan pembayaran DP langsung via aplikasi Shopee.
+            <br>• <strong>Checklist 2 (Unggah Dokumen):</strong> Unggah foto e-KTP (+ KK &amp; e-KTP Pasangan jika menikah).
+            <br>• <strong>Checklist 3 (Verifikasi Wajah Pasangan — Khusus Menikah):</strong> Verifikasi langsung di dealer, lakukan nanti di rumah, atau kirim link SMS Privy jika pasangan di luar kota.
           </li>
-          <li><strong>Serah Terima Unit:</strong> Setelah status <em>Transaksi Berhasil</em>, dealer kirim unit &amp; upload bukti serah terima untuk pencairan dana. STNK &amp; plat ke konsumen, BPKB asli ke PT Commerce Finance.</li>
+          <li><strong>Serah Terima Unit:</strong> Setelah status <em>Transaksi Berhasil</em>, dealer mengirim unit Yamaha dan mengunggah bukti serah terima untuk pencairan dana. STNK &amp; plat diserahkan ke konsumen, BPKB asli ke PT Commerce Finance.</li>
         </ol>
       </div>
 
@@ -1123,30 +1192,27 @@
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       // ========================================================================
-      // KONSTANTA & RUMUS EKSAK SHOPEE CICILAN MOTOR
+      // RUMUS PERHITUNGAN SIMULASI (SELURUH CICILAN POKOK DIKENAKAN BUNGA)
       // ========================================================================
-      // Titik referensi eksak dari 7 screenshot Shopee:
-      // OTR = 20.000.000 -> Asuransi: 12b=370.000 (1.85%), 18b=532.000 (2.66%),
-      //                     24b=694.000 (3.47%), 30b=838.000 (4.19%), 36b=982.000 (4.91%)
-      // OTR = 35.555.000 -> Asuransi: 30b=1.481.977 (4.168125439%), 36b=1.737.973 (4.888125439%)
-      var REF_OTR_LOW = 20000000;
-      var REF_OTR_HIGH = 35555000;
-      var REF_OTR_SPAN = REF_OTR_HIGH - REF_OTR_LOW; // 15.555.000
-
-      var RATE_30_LOW = 0.0419;
-      var RATE_30_HIGH = 1481977 / 35555000; // 0.0416812543946
-
-      var RATE_36_LOW = 0.0491;
-      var RATE_36_HIGH = 1737973 / 35555000; // 0.0488812543946
-
+      var INSURANCE_RATES = {
+        12: 0.0180,
+        18: 0.0261,
+        24: 0.0342,
+        30: 0.04168125,
+        36: 0.04888125
+      };
+      var POLICY_FIXED_FEE = 10000;
       var ADMIN_FEE = 1000000;
       var TENORS = [12, 18, 24, 30, 36];
+      var MAX_DP_PERCENT = 50;
 
-      // State Aplikasi (Default Rp 20.000.000, DP 0%, Tenor 12 bln, Bunga 1,45%)
+      // State Aplikasi (Default Fazzio Hybrid Rp 21.920.000, DP 0%, Tenor 36 bln, Bunga 1,45%)
       var state = {
-        price: 20000000,
+        price: 21920000,
+        unitName: 'Yamaha Fazzio Hybrid',
         dpPercent: 0,
-        tenor: 12,
+        dpNominal: 0,
+        tenor: 36,
         rate: 1.45
       };
 
@@ -1162,93 +1228,82 @@
       var elBtnBackToSimulasi = document.getElementById('btnBackToSimulasi');
 
       var elDpPercentInput = document.getElementById('dpPercentInput');
+      var elDpNominalInput = document.getElementById('dpNominalInput');
       var elBtnDpMinus = document.getElementById('btnDpMinus');
       var elBtnDpPlus = document.getElementById('btnDpPlus');
 
-      var elBtnToggleInsInfo = document.getElementById('btnToggleInsInfo');
-      var elInsTooltip = document.getElementById('insTooltip');
       var elBtnCopyWa = document.getElementById('btnCopyWa');
       var elToast = document.getElementById('toastNotification');
 
-      // Format angka ribuan dengan titik (contoh: 20.000.000)
+      // Format angka ribuan dengan titik (contoh: 21.920.000)
       function formatThousands(num) {
         var n = Math.round(Number(num) || 0);
         return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
       }
 
-      // Format Rupiah (dengan atau tanpa spasi setelah Rp)
-      function formatRp(num, withSpace) {
-        var prefix = withSpace ? 'Rp ' : 'Rp';
-        return prefix + formatThousands(num);
+      // Format Rupiah (dengan spasi: Rp 21.920.000)
+      function formatRp(num) {
+        return 'Rp ' + formatThousands(num);
       }
 
-      // Parse digit integer murni dari input harga
+      // Parse digit integer murni dari input teks
       function parseDigits(str) {
         var cleaned = String(str || '').replace(/[^\d]/g, '');
         return cleaned ? parseInt(cleaned, 10) : 0;
       }
 
-      // Hitung rasio asuransi eksak r(T, OTR)
-      function getInsuranceRatio(tenor, otr) {
-        if (tenor === 12) return 0.0185;
-        if (tenor === 18) return 0.0266;
-        if (tenor === 24) return 0.0347;
-
-        var factor = (otr - REF_OTR_LOW) / REF_OTR_SPAN;
-        if (tenor === 30) {
-          return RATE_30_LOW + (RATE_30_HIGH - RATE_30_LOW) * factor;
-        }
-        if (tenor === 36) {
-          return RATE_36_LOW + (RATE_36_HIGH - RATE_36_LOW) * factor;
-        }
-        return 0.0185;
+      // Format tampilan persentase ringkas (maksimal 1 desimal jika ada koma)
+      function formatShortPercent(pct) {
+        var rounded = Math.round(Number(pct) * 10) / 10;
+        return String(rounded).replace('.', ',');
       }
 
-      // Kalkulasi inti simulasi untuk 1 skema
-      function calculateScheme(price, dpPercent, tenor, ratePercent) {
-        if (price <= 0) {
+      // Hitung Biaya Asuransi = Math.round(hargaMotor * rateTenor + 10000)
+      function calculateInsurance(hargaMotor, tenor) {
+        if (hargaMotor <= 0) return 0;
+        var rateTenor = INSURANCE_RATES[tenor] || 0.04888125;
+        return Math.round(hargaMotor * rateTenor + POLICY_FIXED_FEE);
+      }
+
+      // Kalkulasi inti simulasi untuk 1 skema (seluruh cicilan pokok dikenakan bunga)
+      function calculateScheme(hargaMotor, dpNominal, tenor, bungaPersen) {
+        if (hargaMotor <= 0) {
           return {
-            price: 0,
-            dpPercent: dpPercent,
-            dpNominal: 0,
-            insPercentStr: '0',
-            insuranceFee: 0,
-            adminFee: 0,
-            principal: 0,
-            monthlyInterest: 0,
-            monthlyInstallment: 0,
+            hargaMotor: 0,
+            uangMuka: 0,
+            biayaAsuransi: 0,
+            biayaAdmin: 0,
+            cicilanPokok: 0,
+            bungaPerBulan: 0,
+            pokokPerBulan: 0,
+            angsuranPerBulan: 0,
             tenor: tenor,
-            ratePercent: ratePercent
+            bungaPersen: bungaPersen
           };
         }
 
-        var safeDpPct = Math.min(100, Math.max(0, Number(dpPercent) || 0));
-        var dpNominal = Math.round(price * (safeDpPct / 100));
+        var maxDp = Math.round(hargaMotor * (MAX_DP_PERCENT / 100));
+        var uangMuka = Math.min(maxDp, Math.max(0, Math.round(dpNominal)));
+        var sisaHargaMotor = Math.max(0, hargaMotor - uangMuka);
+        var biayaAsuransi = calculateInsurance(hargaMotor, tenor);
+        var biayaAdmin = ADMIN_FEE;
+        var cicilanPokok = sisaHargaMotor + biayaAsuransi + biayaAdmin;
 
-        var ratio = getInsuranceRatio(tenor, price);
-        var insuranceFee = Math.round(price * ratio);
-        var adminFee = ADMIN_FEE;
-
-        var principal = Math.max(0, (price - dpNominal) + insuranceFee + adminFee);
-        var rawMonthlyInterest = principal * (ratePercent / 100);
-        var monthlyInterest = Math.round(rawMonthlyInterest);
-        var monthlyInstallment = Math.round((principal / tenor) + rawMonthlyInterest);
-
-        // Format persentase asuransi presisi tanpa nol berlebih di belakang
-        var pctFormatted = (ratio * 100).toFixed(6).replace(/0+$/, '').replace(/\.$/, '').replace('.', ',');
+        var bungaPerBulan = Math.round(cicilanPokok * (bungaPersen / 100));
+        var pokokPerBulan = Math.ceil(cicilanPokok / tenor);
+        var angsuranPerBulan = pokokPerBulan + bungaPerBulan;
 
         return {
-          price: price,
-          dpPercent: safeDpPct,
-          dpNominal: dpNominal,
-          insPercentStr: pctFormatted,
-          insuranceFee: insuranceFee,
-          adminFee: adminFee,
-          principal: principal,
-          monthlyInterest: monthlyInterest,
-          monthlyInstallment: monthlyInstallment,
+          hargaMotor: hargaMotor,
+          uangMuka: uangMuka,
+          biayaAsuransi: biayaAsuransi,
+          biayaAdmin: biayaAdmin,
+          cicilanPokok: cicilanPokok,
+          bungaPerBulan: bungaPerBulan,
+          pokokPerBulan: pokokPerBulan,
+          angsuranPerBulan: angsuranPerBulan,
           tenor: tenor,
-          ratePercent: ratePercent
+          bungaPersen: bungaPersen
         };
       }
 
@@ -1271,26 +1326,38 @@
 
       // Render seluruh UI
       function render() {
-        var res = calculateScheme(state.price, state.dpPercent, state.tenor, state.rate);
-        var dpPctStr = String(state.dpPercent).replace('.', ',');
+        var res = calculateScheme(state.price, state.dpNominal, state.tenor, state.rate);
+        var dpPctStr = formatShortPercent(state.dpPercent);
+        var rateComma = String(state.rate).replace('.', ',');
 
         // Update badge DP & ringkasan skema
-        document.getElementById('dpNominalBadge').textContent = formatRp(res.dpNominal, true) + ' (' + dpPctStr + '%)';
+        document.getElementById('dpNominalBadge').textContent = formatRp(res.uangMuka) + ' (' + dpPctStr + '%)';
         document.getElementById('badgeSchemeSummary').textContent = 'DP ' + dpPctStr + '% • ' + state.tenor + ' Bln';
 
-        // Update card rincian simulasi Shopee
-        document.getElementById('resHargaMotor').textContent = formatRp(res.price, false);
-        document.getElementById('resBiayaAsuransi').textContent = formatRp(res.insuranceFee, false);
-        document.getElementById('resAsuransiRate').textContent = '(' + res.insPercentStr + '%)';
-        document.getElementById('resBiayaAdmin').textContent = formatRp(res.adminFee, false);
-        document.getElementById('resUangMuka').textContent = formatRp(res.dpNominal, false);
-        document.getElementById('resCicilanPokok').textContent = formatRp(res.principal, false);
-        document.getElementById('resRencanaCicilan').textContent = formatRp(res.monthlyInstallment, false) + ' x ' + res.tenor;
-        document.getElementById('resBungaLabel').textContent = 'Bunga (' + state.rate + '%)';
-        document.getElementById('resBungaNominal').textContent = formatRp(res.monthlyInterest, false) + '/month';
+        // Update kartu rincian simulasi Shopee
+        document.getElementById('resHargaMotor').textContent = formatRp(res.hargaMotor);
+        document.getElementById('resBiayaAsuransi').textContent = formatRp(res.biayaAsuransi);
+        document.getElementById('resBiayaAdmin').textContent = formatRp(res.biayaAdmin);
+        document.getElementById('resUangMuka').textContent = formatRp(res.uangMuka);
+        document.getElementById('resCicilanPokok').textContent = formatRp(res.cicilanPokok);
+        document.getElementById('resRencanaCicilan').textContent = formatRp(res.angsuranPerBulan) + ' x ' + res.tenor + ' bulan';
+        document.getElementById('resBungaLabel').textContent = 'Bunga (' + rateComma + '%)';
+        document.getElementById('resBungaNominal').textContent = formatRp(res.bungaPerBulan) + '/month';
 
-        // Highlight preset OTR chip jika cocok
+        // Highlight preset OTR chip Yamaha jika cocok
+        var matchedUnit = '';
         document.querySelectorAll('#presetContainer .preset-chip').forEach(function (chip) {
+          var chipPrice = parseInt(chip.getAttribute('data-price'), 10);
+          if (chipPrice === state.price) {
+            chip.classList.add('active');
+            matchedUnit = chip.getAttribute('data-unit') || '';
+          } else {
+            chip.classList.remove('active');
+          }
+        });
+
+        // Highlight preset pengujian cepat jika cocok
+        document.querySelectorAll('#testPresetContainer .test-chip').forEach(function (chip) {
           var chipPrice = parseInt(chip.getAttribute('data-price'), 10);
           if (chipPrice === state.price) {
             chip.classList.add('active');
@@ -1299,15 +1366,16 @@
           }
         });
 
+        state.unitName = matchedUnit;
+
         // Update tabel perbandingan semua tenor
-        var rateComma = String(state.rate).replace('.', ',');
-        document.getElementById('tableDpLabel').textContent = 'DP ' + formatRp(res.dpNominal, true) + ' (' + dpPctStr + '%) • Bunga ' + rateComma + '%';
+        document.getElementById('tableDpLabel').textContent = 'DP ' + formatRp(res.uangMuka) + ' • Bunga ' + rateComma + '%';
 
         var tbody = document.getElementById('comparisonTableBody');
         tbody.innerHTML = '';
 
         TENORS.forEach(function (t) {
-          var row = calculateScheme(state.price, state.dpPercent, t, state.rate);
+          var row = calculateScheme(state.price, state.dpNominal, t, state.rate);
           var isSelected = (t === state.tenor);
 
           var tr = document.createElement('tr');
@@ -1317,12 +1385,12 @@
           tdTenor.innerHTML = t + ' bulan' + (isSelected ? '<span class="tag-active">Aktif</span>' : '');
 
           var tdIns = document.createElement('td');
-          tdIns.textContent = formatRp(row.insuranceFee, false);
+          tdIns.textContent = formatRp(row.biayaAsuransi);
 
           var tdInst = document.createElement('td');
           tdInst.className = 'right';
           tdInst.style.fontWeight = '800';
-          tdInst.textContent = formatRp(row.monthlyInstallment, false);
+          tdInst.textContent = formatRp(row.angsuranPerBulan);
 
           tr.appendChild(tdTenor);
           tr.appendChild(tdIns);
@@ -1336,11 +1404,41 @@
         });
       }
 
-      // Set DP Percent terpusat
-      function setDpPercent(newPct) {
-        var clamped = Math.min(90, Math.max(0, Math.round(newPct * 100) / 100));
-        state.dpPercent = clamped;
-        elDpPercentInput.value = String(clamped).replace('.', ',');
+      // Set DP berdasarkan persentase (0 - 50%)
+      function setDpFromPercent(newPct, updateInputText) {
+        var clampedPct = Math.min(MAX_DP_PERCENT, Math.max(0, Math.round(newPct * 100) / 100));
+        state.dpPercent = clampedPct;
+        state.dpNominal = state.price > 0 ? Math.round(state.price * (clampedPct / 100)) : 0;
+
+        if (updateInputText !== false) {
+          elDpPercentInput.value = String(clampedPct).replace('.', ',');
+        }
+        elDpNominalInput.value = formatThousands(state.dpNominal);
+        syncDpButtons();
+        render();
+      }
+
+      // Set DP berdasarkan nominal Rupiah (otomatis hitung persen & batas maksimal 50%)
+      function setDpFromNominal(newNom) {
+        if (state.price <= 0) {
+          state.dpNominal = 0;
+          state.dpPercent = 0;
+          elDpNominalInput.value = '0';
+          elDpPercentInput.value = '0';
+          syncDpButtons();
+          render();
+          return;
+        }
+
+        var maxDpRp = Math.round(state.price * (MAX_DP_PERCENT / 100));
+        var clampedNom = Math.min(maxDpRp, Math.max(0, Math.round(newNom)));
+        var computedPct = Math.round(((clampedNom / state.price) * 100) * 100) / 100;
+
+        state.dpNominal = clampedNom;
+        state.dpPercent = computedPct;
+
+        elDpNominalInput.value = clampedNom > 0 ? formatThousands(clampedNom) : '';
+        elDpPercentInput.value = formatShortPercent(computedPct);
         syncDpButtons();
         render();
       }
@@ -1379,26 +1477,38 @@
         var digits = parseDigits(elHargaInput.value);
         state.price = digits;
         elHargaInput.value = digits > 0 ? formatThousands(digits) : '';
+        state.dpNominal = digits > 0 ? Math.round(digits * (state.dpPercent / 100)) : 0;
+        elDpNominalInput.value = formatThousands(state.dpNominal);
         render();
       });
 
       // Clear Harga
       elBtnClearPrice.addEventListener('click', function () {
         state.price = 0;
+        state.unitName = '';
+        state.dpNominal = 0;
         elHargaInput.value = '';
+        elDpNominalInput.value = '0';
         elHargaInput.focus();
         render();
       });
 
-      // Preset Harga OTR Populer
-      document.querySelectorAll('#presetContainer .preset-chip').forEach(function (chip) {
-        chip.addEventListener('click', function () {
-          var p = parseInt(chip.getAttribute('data-price'), 10);
-          state.price = p;
-          elHargaInput.value = formatThousands(p);
-          render();
+      // Preset Harga OTR Unit Yamaha & Simulasi Cepat
+      function bindPriceButtons(selector) {
+        document.querySelectorAll(selector).forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            var p = parseInt(chip.getAttribute('data-price'), 10);
+            state.price = p;
+            elHargaInput.value = formatThousands(p);
+            state.dpNominal = Math.round(p * (state.dpPercent / 100));
+            elDpNominalInput.value = formatThousands(state.dpNominal);
+            render();
+          });
         });
-      });
+      }
+
+      bindPriceButtons('#presetContainer .preset-chip');
+      bindPriceButtons('#testPresetContainer .test-chip');
 
       // Tombol Preset DP (0%, 8%, 16%, Custom)
       document.querySelectorAll('#dpBtnGroup .opt-btn').forEach(function (btn) {
@@ -1412,33 +1522,40 @@
             elDpPercentInput.focus();
             elDpPercentInput.select();
           } else {
-            setDpPercent(parseInt(val, 10));
+            setDpFromPercent(parseInt(val, 10), true);
           }
         });
       });
 
       // Tombol Stepper - dan + untuk DP %
       elBtnDpMinus.addEventListener('click', function () {
-        setDpPercent(Math.floor(state.dpPercent) - 1);
+        setDpFromPercent(Math.floor(state.dpPercent) - 1, true);
       });
 
       elBtnDpPlus.addEventListener('click', function () {
-        setDpPercent(Math.floor(state.dpPercent) + 1);
+        setDpFromPercent(Math.floor(state.dpPercent) + 1, true);
       });
 
-      // Input manual persentase DP
+      // Input manual persentase DP (0 - 50%)
       elDpPercentInput.addEventListener('input', function () {
         var raw = elDpPercentInput.value.replace(',', '.').replace(/[^0-9.]/g, '');
         var parsed = parseFloat(raw);
         if (isNaN(parsed)) parsed = 0;
-        if (parsed > 90) parsed = 90;
-        state.dpPercent = parsed;
-        syncDpButtons();
-        render();
+        setDpFromPercent(parsed, false);
       });
 
       elDpPercentInput.addEventListener('blur', function () {
         elDpPercentInput.value = String(state.dpPercent).replace('.', ',');
+      });
+
+      // Input manual nominal Rupiah DP (otomatis sinkron dengan %)
+      elDpNominalInput.addEventListener('input', function () {
+        var digits = parseDigits(elDpNominalInput.value);
+        setDpFromNominal(digits);
+      });
+
+      elDpNominalInput.addEventListener('blur', function () {
+        elDpNominalInput.value = formatThousands(state.dpNominal);
       });
 
       // Tombol Tenor
@@ -1461,11 +1578,6 @@
         });
       });
 
-      // Toggle Tooltip Info Asuransi
-      elBtnToggleInsInfo.addEventListener('click', function () {
-        elInsTooltip.classList.toggle('visible');
-      });
-
       // Navigasi Tab
       function switchTab(tab) {
         if (tab === 'simulasi') {
@@ -1486,15 +1598,18 @@
       elTabPanduan.addEventListener('click', function () { switchTab('panduan'); });
       elBtnBackToSimulasi.addEventListener('click', function () { switchTab('simulasi'); });
 
-      // Reset ke Default (Rp 20.000.000, DP 0%, Tenor 12 bln, Bunga 1,45%)
+      // Reset ke Default (Fazzio Hybrid Rp 21.920.000, DP 0%, Tenor 36 bln, Bunga 1,45%)
       elBtnReset.addEventListener('click', function () {
-        state.price = 20000000;
+        state.price = 21920000;
+        state.unitName = 'Yamaha Fazzio Hybrid';
         state.dpPercent = 0;
-        state.tenor = 12;
+        state.dpNominal = 0;
+        state.tenor = 36;
         state.rate = 1.45;
 
-        elHargaInput.value = formatThousands(20000000);
+        elHargaInput.value = formatThousands(21920000);
         elDpPercentInput.value = '0';
+        elDpNominalInput.value = '0';
 
         document.querySelectorAll('#rateBtnGroup .rate-btn').forEach(function (b, idx) {
           if (idx === 0) b.classList.add('active');
@@ -1502,44 +1617,34 @@
         });
 
         syncDpButtons();
-        setTenor(12);
-        showToast('Direset ke simulasi default Rp 20.000.000');
+        setTenor(36);
+        showToast('Direset ke default Yamaha Fazzio Hybrid');
       });
 
-      // Salin Hasil ke WhatsApp (menggunakan execCommand agar aman di iframe/preview)
+      // Salin Hasil ke WhatsApp (ringkas, bersih, tanpa desimal panjang)
       elBtnCopyWa.addEventListener('click', function () {
         if (state.price <= 0) {
           showToast('Masukkan Harga Motor (OTR) terlebih dahulu!');
           return;
         }
 
-        var res = calculateScheme(state.price, state.dpPercent, state.tenor, state.rate);
-        var dpPctRounded = Math.round(state.dpPercent * 10) / 10;
-        var dpPctStr = String(dpPctRounded).replace('.', ',');
+        var res = calculateScheme(state.price, state.dpNominal, state.tenor, state.rate);
+        var dpPctStr = formatShortPercent(state.dpPercent);
         var rateComma = String(state.rate).replace('.', ',');
-
-        var tenorLines = '';
-        TENORS.forEach(function (t) {
-          var row = calculateScheme(state.price, state.dpPercent, t, state.rate);
-          var prefix = (t === state.tenor) ? '👉 ' : '• ';
-          tenorLines += prefix + t + ' bln: *' + formatRp(row.monthlyInstallment, true) + '/bln*\n';
-        });
+        var unitLine = state.unitName ? ('Unit: *' + state.unitName + '*\n') : '';
 
         var waText =
-          '*SIMULASI CICILAN MOTOR BY SPAYLATER (SHOPEE)*\n' +
-          '----------------------------------\n' +
-          '• Harga Motor (OTR): *' + formatRp(res.price, true) + '*\n' +
-          '• Uang Muka (DP ' + dpPctStr + '%): *' + formatRp(res.dpNominal, true) + '*\n' +
-          '• Biaya Asuransi: ' + formatRp(res.insuranceFee, true) + '\n' +
-          '• Biaya Admin: ' + formatRp(res.adminFee, true) + '\n' +
-          '• Cicilan Pokok: ' + formatRp(res.principal, true) + '\n' +
-          '• Bunga: ' + rateComma + '%/bln\n\n' +
-          '*Rencana Cicilan Dipilih (' + res.tenor + ' Bulan):*\n' +
-          '✅ *' + formatRp(res.monthlyInstallment, true) + ' x ' + res.tenor + ' bulan*\n\n' +
-          '*Perbandingan Tenor Lainnya (DP Sama):*\n' +
-          tenorLines + '\n' +
-          '_Syarat mudah: KTP (Banten/DKI/Jabar), KK & KTP Pasangan (jika menikah). Tanpa survei rumah, approval < 10 menit!_\n' +
-          '_(Estimasi area Jabodetabek; nominal final mengikuti sistem saat scan QR di dealer)_';
+          '*SIMULASI CICILAN MOTOR YAMAHA - SHOPEE (SPayLater)*\n' +
+          unitLine +
+          'Harga OTR: ' + formatRp(res.hargaMotor) + '\n' +
+          'Uang Muka (DP): ' + dpPctStr + '% (' + formatRp(res.uangMuka) + ')\n' +
+          'Tenor: ' + res.tenor + ' Bulan\n' +
+          'Biaya Asuransi: ' + formatRp(res.biayaAsuransi) + '\n' +
+          'Biaya Admin: ' + formatRp(res.biayaAdmin) + '\n' +
+          'Cicilan Pokok: ' + formatRp(res.cicilanPokok) + '\n' +
+          '*Angsuran: ' + formatRp(res.angsuranPerBulan) + ' / bulan* (Bunga ' + rateComma + '% flat)\n\n' +
+          '_Syarat: KTP DKI/Banten/Jabar, pengiriman Jabodetabek, tanpa survei rumah (approval < 10 menit)._\n' +
+          '_Catatan: Estimasi simulasi area Jabodetabek, nominal final mengikuti kalkulasi sistem saat scan QR resmi di dealer._';
 
         var textarea = document.createElement('textarea');
         textarea.value = waText;
@@ -1562,7 +1667,7 @@
         document.body.removeChild(textarea);
 
         if (copied) {
-          showToast('Hasil simulasi disalin! Siap ditempel ke WhatsApp.');
+          showToast('Berhasil disalin ke WhatsApp!');
         } else {
           showToast('Gagal menyalin otomatis. Silakan salin manual.');
         }
